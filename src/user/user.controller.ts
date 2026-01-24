@@ -29,8 +29,8 @@ export class UserController {
   }
 
   @Put('/update/:id')
-  update(@Param('id') id: string, @Body() userDTO: UserDTO): Observable<IUser> {
-    return this._clientProxyUser.send(UserMSG.UPDATE, { id, userDTO });
+  update(@Param('id') id: string, @Body() userDto: UserDTO): Observable<IUser> {
+    return this._clientProxyUser.send(UserMSG.UPDATE, { id, userDto});
   }
 
   @Delete('/delete/:id')

@@ -33,8 +33,8 @@ let UserController = class UserController {
     findOne(id) {
         return this._clientProxyUser.send(constants_1.UserMSG.FIND_ONE, id);
     }
-    update(id, userDTO) {
-        return this._clientProxyUser.send(constants_1.UserMSG.UPDATE, { id, userDTO });
+    update(id, userDto) {
+        return this._clientProxyUser.send(constants_1.UserMSG.UPDATE, { id, userDto });
     }
     delete(id) {
         return this._clientProxyUser.send(constants_1.UserMSG.DELETE, id);
