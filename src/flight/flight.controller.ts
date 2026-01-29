@@ -43,6 +43,6 @@ export class FlightController {
 
     if(!passenger) throw new HttpException('Passenger not found', HttpStatus.NOT_FOUND);
 
-    return this._clientProxyFlight.send('ADD_PASSENGER_TO_FLIGHT', {flightId, passengerId})
+    return this._clientProxyFlight.send(FlightMSG.ADD_PASSENGER_TO_FLIGHT, {flightId, passengerId})
   }
 }
