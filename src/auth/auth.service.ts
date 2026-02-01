@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
-import { UserMSG } from 'src/common/constants';
-import { ClientProxySuperFlights } from 'src/common/proxy/client-proxy';
-import { UserDTO } from 'src/user/dto/user.dto';
-import { IUserAuth } from 'src/common/interface/user-auth.interface';
+import { UserMSG } from '../common/constants';
+import { ClientProxySuperFlights } from '../common/proxy/client-proxy';
+import { UserDTO } from '../user/dto/user.dto';
+import { IUserAuth } from '../common/interface/user-auth.interface';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable()

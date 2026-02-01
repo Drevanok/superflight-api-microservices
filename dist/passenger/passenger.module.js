@@ -9,7 +9,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.PassengerModule = void 0;
 const common_1 = require("@nestjs/common");
 const passenger_controller_1 = require("./passenger.controller");
-const proxy_module_1 = require("../common/proxy/proxy.module");
+const proxy_module_1 = require("src/common/proxy/proxy.module");
 let PassengerModule = class PassengerModule {
 };
 exports.PassengerModule = PassengerModule;

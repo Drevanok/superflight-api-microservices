@@ -15,10 +15,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.FlightController = void 0;
 const common_1 = require("@nestjs/common");
 const rxjs_1 = require("rxjs");
-const constants_1 = require("../common/constants");
-const client_proxy_1 = require("../common/proxy/client-proxy");
+const constants_1 = require("src/common/constants");
+const client_proxy_1 = require("src/common/proxy/client-proxy");
 const flight_dto_1 = require("./dto/flight.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("src/auth/guards/jwt-auth.guard");
 let FlightController = class FlightController {
     constructor(clientProxy) {
         this.clientProxy = clientProxy;
@@ -41,10 +42,15 @@ let FlightController = class FlightController {
         return this._clientProxyFlight.send(constants_1.FlightMSG.DELETE, id);
     }
     async addPassengerToFlight(flightId, passengerId) {
-        const passenger = await this._clientProxyPassenger.send(constants_1.PassengerMSG.FIND_ONE, passengerId).toPromise();
+        const passenger = await this._clientProxyPassenger
+            .send(constants_1.PassengerMSG.FIND_ONE, passengerId)
+            .toPromise();
         if (!passenger)
             throw new common_1.HttpException('Passenger not found', common_1.HttpStatus.NOT_FOUND);
-        return this._clientProxyFlight.send('ADD_PASSENGER_TO_FLIGHT', { flightId, passengerId });
+        return this._clientProxyFlight.send(constants_1.FlightMSG.ADD_PASSENGER_TO_FLIGHT, {
+            flightId,
+            passengerId,
+        });
     }
 };
 exports.FlightController = FlightController;
@@ -93,6 +99,7 @@ __decorate([
 ], FlightController.prototype, "addPassengerToFlight", null);
 exports.FlightController = FlightController = __decorate([
     (0, swagger_1.ApiTags)('Flights'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('api/v2/flight'),
     __metadata("design:paramtypes", [client_proxy_1.ClientProxySuperFlights])
 ], FlightController);

@@ -15,6 +15,7 @@ async function bootstrap() {
     .setTitle('Super Flights - API Gateway')
     .setDescription('API Gateway de Super Flights')
     .setVersion('2.0.0')
+    .addBearerAuth()
     .build();
 
 

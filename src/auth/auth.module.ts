@@ -5,12 +5,15 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { StringValue } from 'ms';
 import { AuthController } from './auth.controller';
 import { AuthService } from './auth.service';
-import { LocalAuthGuard } from './guards/local-auth.guard';
 import { LocalStrategy } from './strategies/local.strategy';
 import { JwtStrategy } from './strategies/jwt.strategy';
+import { UserModule } from '../user/user.module';
+import { ProxyModule } from '../common/proxy/proxy.module';
 
 @Module({
   imports: [
+    UserModule,
+    ProxyModule,
     PassportModule,
     ConfigModule,
     JwtModule.registerAsync({

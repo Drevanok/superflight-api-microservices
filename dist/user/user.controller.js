@@ -14,11 +14,12 @@ var __param = (this && this.__param) || function (paramIndex, decorator) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserController = void 0;
 const common_1 = require("@nestjs/common");
-const client_proxy_1 = require("../common/proxy/client-proxy");
+const client_proxy_1 = require("src/common/proxy/client-proxy");
 const user_dto_1 = require("./dto/user.dto");
 const rxjs_1 = require("rxjs");
-const constants_1 = require("../common/constants");
+const constants_1 = require("src/common/constants");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("src/auth/guards/jwt-auth.guard");
 let UserController = class UserController {
     constructor(ClientProxy) {
         this.ClientProxy = ClientProxy;
@@ -78,6 +79,7 @@ __decorate([
 ], UserController.prototype, "delete", null);
 exports.UserController = UserController = __decorate([
     (0, swagger_1.ApiTags)('Users'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('api/v2/user'),
     __metadata("design:paramtypes", [client_proxy_1.ClientProxySuperFlights])
 ], UserController);

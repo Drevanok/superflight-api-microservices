@@ -1,12 +1,14 @@
-import { Body, Controller, Delete, Get, Post, Put } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Post, Put, UseGuards } from '@nestjs/common';
 import { Observable } from 'rxjs';
-import { PassengerMSG } from 'src/common/constants';
-import { IPassenger } from 'src/common/interface/passenger.interface';
-import { ClientProxySuperFlights } from 'src/common/proxy/client-proxy';
+import { PassengerMSG, UserMSG } from '../common/constants';
+import { IPassenger } from '../common/interface/passenger.interface';
+import { ClientProxySuperFlights } from '../common/proxy/client-proxy';
 import { PassengerDTO } from './dto/passenger.dto';
 import { ApiTags } from '@nestjs/swagger';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 
 @ApiTags('Passengers')
+@UseGuards(JwtAuthGuard)
 @Controller('api/v2/passenger')
 export class PassengerController {
     constructor(private readonly clientProxy: ClientProxySuperFlights){}

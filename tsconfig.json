@@ -10,7 +10,16 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "skipLibCheck": true,
+
+    "rootDir": "./src",
     "outDir": "./dist",
+
     "baseUrl": "./"
-  }
+  },
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*.spec.ts"
+  ]
 }

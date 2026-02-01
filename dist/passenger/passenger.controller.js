@@ -15,10 +15,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.PassengerController = void 0;
 const common_1 = require("@nestjs/common");
 const rxjs_1 = require("rxjs");
-const constants_1 = require("../common/constants");
-const client_proxy_1 = require("../common/proxy/client-proxy");
+const constants_1 = require("src/common/constants");
+const client_proxy_1 = require("src/common/proxy/client-proxy");
 const passenger_dto_1 = require("./dto/passenger.dto");
 const swagger_1 = require("@nestjs/swagger");
+const jwt_auth_guard_1 = require("src/auth/guards/jwt-auth.guard");
 let PassengerController = class PassengerController {
     constructor(clientProxy) {
         this.clientProxy = clientProxy;
@@ -78,6 +79,7 @@ __decorate([
 ], PassengerController.prototype, "deletePassenger", null);
 exports.PassengerController = PassengerController = __decorate([
     (0, swagger_1.ApiTags)('Passengers'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard),
     (0, common_1.Controller)('api/v2/passenger'),
     __metadata("design:paramtypes", [client_proxy_1.ClientProxySuperFlights])
 ], PassengerController);

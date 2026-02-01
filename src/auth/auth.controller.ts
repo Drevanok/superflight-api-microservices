@@ -1,6 +1,6 @@
 import { Body, Controller, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service';
-import { UserDTO } from 'src/user/dto/user.dto';
+import { UserDTO } from '../user/dto/user.dto';
 import { LocalAuthGuard } from './guards/local-auth.guard';
 
 @Controller('api/v2/auth')
